@@ -1,0 +1,5 @@
+bibentry(bibtype = "Manual",
+  title = "GDSSGL: Global-Deviation Spike-and-Slab Group Lasso for Spatially Varying Coefficients",
+  author = c(person("Cheng-Han", "Yu"), person("Qishi", "Zhan")),
+  year = "2026",
+  note = paste("R package version", meta$Version))

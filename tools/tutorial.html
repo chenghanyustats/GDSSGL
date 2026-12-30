@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$title$</title>
+<style>
+:root {color:#192d37;background:#fff;font:17px/1.57 system-ui,sans-serif}
+body {max-width:54rem;margin:auto;padding:2rem clamp(1rem,5vw,4rem) 4rem}
+header {padding:1rem 0 1.2rem;border-bottom:2px solid #13736e;margin-bottom:1.8rem}
+header p {margin:.25rem 0;color:#415867}header b {letter-spacing:.12em;font-size:.78em;color:#146861}
+h1,h2,h3 {line-height:1.23;text-wrap:balance} h1 {font-size:2.1rem;margin:.7rem 0}
+h2 {margin:2.1rem 0 1rem;color:#15476a;font-size:1.42rem;break-after:avoid}
+a {color:#085f89}code {font: .89em/1.54 ui-monospace,monospace;color:#094562}
+pre {padding:1rem;overflow:auto;border-left:.2rem solid #408780;background:#f3f7f8}
+pre code {font-size:.83rem}table {border-collapse:collapse;width:100%;font-size:.93em}
+td,th {padding:.56rem .7rem;text-align:left;border-bottom:1px solid #d3dfe4}
+th {background:#e7f1f0}td {vertical-align:top}footer {margin-top:3rem;border-top:1px solid #bac9ce;color:#455e70;font-size:.85rem}
+@media(max-width:640px){table {display:block;overflow-x:auto}h1 {font-size:1.62rem}}
+@media print{body {padding:0}pre,pre code {white-space:pre-wrap;overflow-wrap:anywhere;font-size:8pt}td,th {font-size:9pt}}
+</style>
+</head>
+<body>
+<header><b>GDSSGL · $version$</b><h1>$title$</h1><p>$for(author)$$author$$sep$ and $endfor$</p></header>
+<main>
+$body$
+</main>
+<footer><p>Original text under CC BY 4.0 · Code under GPL-3.0-only · See the package LICENSE and NOTICE.</p></footer>
+</body>
+</html>

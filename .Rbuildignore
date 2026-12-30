@@ -1,0 +1,8 @@
+^.*\.Rproj$
+^README\.md$
+^\.gitignore$
+^\.gitattributes$
+^CITATION\.cff$
+^THIRD_PARTY\.md$
+^NEWS\.md$
+^tools$

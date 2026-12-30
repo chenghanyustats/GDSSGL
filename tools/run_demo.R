@@ -1,0 +1,31 @@
+cat("SAVED OUTPUTS ONLY: sampling disabled; no model fitting, tuning or downloads.\n")
+options(GDSSGL.allow_sampling=FALSE)
+Sys.unsetenv("GDSSGL_RUN_AUTHORIZED_FIT")
+a <- commandArgs(TRUE)
+if(length(a)!=1L)stop("Usage: Rscript run_demo.R NEW_OUTPUT_DIR")
+if(file.exists(a[1]))stop("Refusing existing destination; prior output is never deleted")
+if(!requireNamespace("GDSSGL",quietly=TRUE))stop("Install the GDSSGL source tarball first; see README")
+if(as.character(utils::packageVersion("GDSSGL"))!="0.1.3")stop("This tutorial requires the accompanying GDSSGL 0.1.3")
+filearg<-grep("^--file=",commandArgs(FALSE),value=TRUE)
+root<-dirname(normalizePath(gsub("~+~"," ",sub("^--file=","",filearg[1]),fixed=TRUE),mustWork=TRUE))
+t0<-proc.time()["elapsed"]
+messages<-capture.output(source(file.path(root,"demo/demo_saved_outputs.R"),local=new.env(parent=globalenv())))
+cat(paste(messages[!grepl("^PASS",messages)],collapse="\n"),"\n")
+e<-GDSSGL::load_saved_example()
+for(m in c("GD","WS")) {
+ f<-e$objects[[m]];p<-predict(f,e$test$X,e$test$coords)
+ z<-read.csv(file.path(a[1],paste0(m,"_predictions.csv")))
+ stopifnot(identical(names(z),c("observed","prediction","squared_error")),nrow(z)==length(p),
+           all(is.finite(as.matrix(z))),max(abs(z$prediction-p))<1e-10,
+           max(abs(z$squared_error-(p-e$test$y)^2))<1e-10)
+ al<-read.csv(file.path(a[1],paste0(m,"_allocation.csv")))
+ stopifnot(identical(al$predictor,f$predictor_names),all(al$target==if(m=="GD")"spatial_deviation" else "whole_surface"))
+ for(s in c("allocation","deviation_plot_values","predictions","scalar_posterior","selected_surface_intervals"))
+   stopifnot(file.exists(file.path(a[1],paste0(m,"_",s,".csv"))))
+ cat(m,"MSPE",format(mean((p-e$test$y)^2),digits=17),"allocation target",unique(al$target),"\n")
+}
+cat("GD global means (first three):\n");print(head(GDSSGL::posterior_intervals(e$objects$GD),3))
+b<-GDSSGL::posterior_components(e$objects$GD,e$test$coords[1,,drop=FALSE])
+cat("X3 at first held-out site: theta",b$theta[3],"+ deviation",b$u[1,3],"= slope",b$beta[1,3],"\n")
+stopifnot(isFALSE(getOption("GDSSGL.allow_sampling")))
+cat("PASS: ten verified CSVs in",normalizePath(a[1]),";elapsed seconds",proc.time()["elapsed"]-t0,"\n")

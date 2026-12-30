@@ -1,0 +1,37 @@
+GDSSGL 0.1.3
+Software authors: Cheng-Han Yu and Qishi Zhan
+Maintainer: Cheng-Han Yu
+
+The code is under GPL-3.0-only. The authors' help, tutorial and README
+prose, README illustration and the two simulation assets use CC BY 4.0.
+See LICENSE for scope and licenses/ for the full terms.
+
+Source history
+The spatial basis implementation in R/basis_original.R shares six function
+definitions with the following portions of Qishi7/GD_SSGL, also visible in
+the fork chenghanyustats/GD_SSGL, at commit
+962d11d1e90c9e909be6d7c7c8c27eac46a0ef31.
+
+  new_method_comparison/R/common/common.R (lines 3-59)
+  new_method_comparison/R/methods/accelerated/newssgl_intercept.R (32-72)
+
+They define tensor_basis, fit_basis_metadata, apply_basis_metadata,
+build_spatial_design, fit_centered_basis_metadata_fullrank and
+apply_centered_basis_metadata_fullrank. The text agrees after removing
+whitespace. This attribution applies only to the listed functions.
+It makes no licensing claim for other files in those repositories.
+
+Implementation
+The GD sampler uses balanced block elimination. WS uses its original
+implementation. The C++ adapter uses R's BLAS and LAPACK interfaces.
+Rcpp-generated interface files retain their generator headers and
+the C++ interface includes the arma::mat and arma::vec aliases.
+External packages, compilers and system libraries are installed separately
+and retain their own terms.
+
+Simulation example
+The saved example uses S1 replicate 043 (historical label W1rep043).
+The same fits supply the README illustration. The scope label describes
+the retained draws. The numerical data and original diagnostic records
+are unchanged. The fixed reference in the source tests is separate.
+Article figures, application data and full chains are outside this package.
