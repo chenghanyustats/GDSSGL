@@ -1,0 +1,34 @@
+GDSSGL 0.1.3
+Cheng-Han Yu and Qishi Zhan, 2026
+
+Each license below applies to the specified material. They are not
+alternative licenses for the entire package.
+
+1. Software (SPDX-License-Identifier: GPL-3.0-only)
+
+The authors' original program code, build rules, testing and demonstration
+scripts, and code in the documentation are distributed under version 3
+only of the GNU General Public License. The software is provided without
+warranty, to the extent permitted by applicable law.
+See inst/licenses/GPL-3.0-only.txt and https://www.gnu.org/licenses/gpl-3.0.html.
+
+2. Documentation, illustration and simulation files (CC BY 4.0)
+
+The authors' original README prose, help text, getting-started tutorial
+text and its rendered counterparts, the README illustration and the two
+simulation files below are available under the Creative Commons
+Attribution 4.0 International license, to the extent rights apply.
+
+  tools/figures/spatial-deviations.png
+  inst/extdata/saved_example.rds
+  tests/fixtures/reference.rds
+
+Credit Cheng-Han Yu and Qishi Zhan, GDSSGL 0.1.3. Identify the material
+used, link to the source and license, retain existing attribution and
+indicate changes. Code within these documents falls under section 1.
+See inst/licenses/CC-BY-4.0.txt and https://creativecommons.org/licenses/by/4.0/.
+
+Paths refer to the source repository. In an installed package the license
+texts are in licenses/ and the provenance notice is in NOTICE. Repository
+tools and test fixtures are not installed as user datasets. Third-party
+materials retain their own terms. See inst/NOTICE for scope and provenance.
